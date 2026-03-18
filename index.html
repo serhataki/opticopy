@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OptiMind – Akıllı Hedef Takibi</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- AUTH -->
+<div id="auth">
+  <div class="abox">
+    <div class="alogo"><span style="font-size:28px">🧠</span><span class="alogo-txt">OptiMind</span></div>
+    <div class="atabs">
+      <button class="atab on" id="tab-login" onclick="switchTab('login')">Giriş Yap</button>
+      <button class="atab"    id="tab-reg"   onclick="switchTab('reg')">Kayıt Ol</button>
+    </div>
+    <div id="form-login" class="aform">
+      <div class="fg"><label>E-posta</label><input type="email" id="li-email" placeholder="mail adresiniz" onkeydown="if(event.key==='Enter')doLogin()"></div>
+      <div class="fg"><label>Şifre</label><input type="password" id="li-pass" placeholder="••••••" onkeydown="if(event.key==='Enter')doLogin()"></div>
+      <p class="aerr" id="li-err"></p>
+      <button class="btnp" onclick="doLogin()">Giriş Yap</button>
+      <p class="ahint">Demo: serhat[at]mail.com / 123456</p>
+    </div>
+    <div id="form-reg" class="aform" style="display:none">
+      <div class="fg"><label>Ad Soyad</label><input type="text" id="rg-name" placeholder="Adınız Soyadınız"></div>
+      <div class="fg"><label>E-posta</label><input type="email" id="rg-email" placeholder="mail adresiniz"></div>
+      <div class="fg"><label>Şifre</label><input type="password" id="rg-pass" placeholder="En az 6 karakter"></div>
+      <div class="fg"><label>Şifre Tekrar</label><input type="password" id="rg-pass2" placeholder="Şifreyi tekrar girin"></div>
+      <p class="aerr" id="rg-err"></p>
+      <button class="btnp" onclick="doReg()">Kayıt Ol</button>
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <nav>
+    <a class="nlogo" id="main-logo" href="#" onclick="gotoPage('dashboard',null);return false;"><span style="font-size:20px">🧠</span><span class="nlogo-t">OptiMind</span></a>
+    <div class="nlinks">
+
+      <button class="nl"    onclick="gotoPage('goals',this)"><span class="ic ic-nav ic-goals"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="8" cy="8" r="6.5" stroke="white" stroke-width="1.2" stroke-dasharray="3 1.5" opacity=".5"/>
+    <circle cx="8" cy="8" r="4" stroke="white" stroke-width="1.2"/>
+    <circle cx="8" cy="8" r="1.8" fill="white"/>
+    <line x1="13" y1="3" x2="9.2" y2="6.8" stroke="white" stroke-width="1.2" stroke-linecap="round"/>
+    <polyline points="11,3 13,3 13,5" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg></span> Hedefler</button>
+      <button class="nl"    onclick="gotoPage('categories',this)"><span class="ic ic-nav ic-cats"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="1" y="5" width="14" height="9" rx="1.5" fill="white" opacity=".25"/>
+    <path d="M1 7h14" stroke="white" stroke-width="1.1" opacity=".6"/>
+    <path d="M1 6.5V5.5C1 4.7 1.7 4 2.5 4h3.2l1.3 1.5" stroke="white" stroke-width="1.1" stroke-linecap="round"/>
+    <rect x="3.5" y="8.5" width="3.5" height="2.5" rx=".8" fill="white" opacity=".7"/>
+    <rect x="9" y="8.5" width="3.5" height="2.5" rx=".8" fill="white" opacity=".7"/>
+  </svg></span> Kategoriler</button>
+      <button class="nl"    onclick="gotoPage('progress',this)"><span class="ic ic-nav ic-progress"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <polyline points="1.5,12 4.5,8 7.5,10 11,5 14.5,3" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="14.5" cy="3" r="1.5" fill="white"/>
+    <circle cx="7.5" cy="10" r="1" fill="white" opacity=".7"/>
+    <circle cx="4.5" cy="8" r="1" fill="white" opacity=".7"/>
+    <line x1="1.5" y1="14" x2="14.5" y2="14" stroke="white" stroke-width="1" opacity=".4"/>
+  </svg></span> İlerleme</button>
+      <button class="nl"    onclick="gotoPage('badges',this)"><span class="ic ic-nav ic-badges"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="8" cy="6.5" r="4.5" fill="white" opacity=".25"/>
+    <circle cx="8" cy="6.5" r="4.5" stroke="white" stroke-width="1.2"/>
+    <polygon points="8,3.5 8.9,5.7 11.3,5.9 9.6,7.5 10.1,9.8 8,8.6 5.9,9.8 6.4,7.5 4.7,5.9 7.1,5.7" fill="white"/>
+    <path d="M5.5 11L4.5 15L8 13.5L11.5 15L10.5 11" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg></span> Rozetler</button>
+    </div>
+    <div class="nacts">
+      <button class="ibtn" id="dark-btn" onclick="toggleDark()" title="Tema"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+</svg></button>
+      <button class="ibtn" onclick="gotoPage('profile',null)" title="Profil"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
+      <button class="ibtn ibtn-logout" onclick="doLogout()" title="Çıkış Yap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+  <polyline points="16 17 21 12 16 7"/>
+  <line x1="21" y1="12" x2="9" y2="12"/>
+</svg></button>
+    </div>
+  </nav>
+
+  <!-- PANEL -->
+  <div class="page on" id="pg-dashboard">
+    <div class="welcome"><h2 id="wname">Merhaba 👋</h2><p>✨ Her gün daha iyi olabilirsin! ⭐</p></div>
+    <div id="streak-bar" class="streak" style="display:none">
+      <span class="streak-ico">🔥</span>
+      <div class="streak-t"><h3>Harika gidiyorsun!</h3><p>Hedef tamamlamaya devam et!</p></div>
+    </div>
+    <div class="sgrid">
+      <div class="scard"><div class="sval" id="d-tot">0</div><div class="slbl">Toplam Hedef</div></div>
+      <div class="scard"><div class="sval" id="d-done">0</div><div class="slbl">Tamamlanan</div></div>
+      <div class="scard"><div class="sval" id="d-act">0</div><div class="slbl">Aktif</div></div>
+      <div class="scard"><div class="sval" id="d-rate">%0</div><div class="slbl">Başarı Oranı</div></div>
+    </div>
+    <div class="card">
+      <div class="ch"><span class="ct"><span class="ic ic-goals"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="8" cy="8" r="6.5" stroke="white" stroke-width="1.2" stroke-dasharray="3 1.5" opacity=".5"/>
+    <circle cx="8" cy="8" r="4" stroke="white" stroke-width="1.2"/>
+    <circle cx="8" cy="8" r="1.8" fill="white"/>
+    <line x1="13" y1="3" x2="9.2" y2="6.8" stroke="white" stroke-width="1.2" stroke-linecap="round"/>
+    <polyline points="11,3 13,3 13,5" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg></span> Genel İlerleme</span></div>
+      <div class="ring-wrap">
+        <svg width="136" height="136" viewBox="0 0 136 136">
+          <defs><linearGradient id="rg1"><stop offset="0%" stop-color="#6C63FF"/><stop offset="100%" stop-color="#00C9A7"/></linearGradient></defs>
+          <circle cx="68" cy="68" r="56" fill="none" stroke="var(--border)" stroke-width="11"/>
+          <circle id="rc1" cx="68" cy="68" r="56" fill="none" stroke="url(#rg1)" stroke-width="11" stroke-linecap="round" stroke-dasharray="351.9" stroke-dashoffset="351.9" style="transition:stroke-dashoffset .8s ease"/>
+        </svg>
+        <div class="rpct" id="rp1">0%</div><div class="rlbl">Ortalama</div>
+      </div>
+    </div>
+    <div class="twocol">
+      <div class="card">
+        <div class="ch"><span class="ct"><span class="ic ic-goals"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="8" cy="8" r="6.5" stroke="white" stroke-width="1.2" stroke-dasharray="3 1.5" opacity=".5"/>
+    <circle cx="8" cy="8" r="4" stroke="white" stroke-width="1.2"/>
+    <circle cx="8" cy="8" r="1.8" fill="white"/>
+    <line x1="13" y1="3" x2="9.2" y2="6.8" stroke="white" stroke-width="1.2" stroke-linecap="round"/>
+    <polyline points="11,3 13,3 13,5" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg></span> Son Hedefler</span><button class="seeall" onclick="gotoPage('goals',null)">Tümünü Gör →</button></div>
+        <div id="d-glist"></div>
+      </div>
+      <div class="card">
+        <div class="ch"><span class="ct"><span class="ic ic-nav ic-badges"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="8" cy="6.5" r="4.5" fill="white" opacity=".25"/>
+    <circle cx="8" cy="6.5" r="4.5" stroke="white" stroke-width="1.2"/>
+    <polygon points="8,3.5 8.9,5.7 11.3,5.9 9.6,7.5 10.1,9.8 8,8.6 5.9,9.8 6.4,7.5 4.7,5.9 7.1,5.7" fill="white"/>
+    <path d="M5.5 11L4.5 15L8 13.5L11.5 15L10.5 11" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg></span> Rozetler</span><button class="seeall" onclick="gotoPage('badges',null)">Tümünü Gör →</button></div>
+        <div id="d-blist"></div>
+      </div>
+    </div>
+    <div class="qgrid">
+      <div class="qbtn" style="border-color:var(--p);color:var(--p)" onclick="openGoalModal()">➕ Yeni Hedef</div>
+      <div class="qbtn" style="border-color:var(--o);color:var(--o)" onclick="gotoPage('categories',null)"><span class="ic ic-nav ic-cats"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="1" y="5" width="14" height="9" rx="1.5" fill="white" opacity=".25"/>
+    <path d="M1 7h14" stroke="white" stroke-width="1.1" opacity=".6"/>
+    <path d="M1 6.5V5.5C1 4.7 1.7 4 2.5 4h3.2l1.3 1.5" stroke="white" stroke-width="1.1" stroke-linecap="round"/>
+    <rect x="3.5" y="8.5" width="3.5" height="2.5" rx=".8" fill="white" opacity=".7"/>
+    <rect x="9" y="8.5" width="3.5" height="2.5" rx=".8" fill="white" opacity=".7"/>
+  </svg></span> Kategoriler</div>
+      <div class="qbtn" style="border-color:var(--s);color:var(--s)" onclick="gotoPage('progress',null)"><span class="ic ic-nav ic-progress"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <polyline points="1.5,12 4.5,8 7.5,10 11,5 14.5,3" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="14.5" cy="3" r="1.5" fill="white"/>
+    <circle cx="7.5" cy="10" r="1" fill="white" opacity=".7"/>
+    <circle cx="4.5" cy="8" r="1" fill="white" opacity=".7"/>
+    <line x1="1.5" y1="14" x2="14.5" y2="14" stroke="white" stroke-width="1" opacity=".4"/>
+  </svg></span> İlerleme</div>
+      <div class="qbtn" style="border-color:var(--y);color:#D97706"  onclick="gotoPage('profile',null)">👤 Profil</div>
+    </div>
+  </div>
+
+  <!-- HEDEFLER -->
+  <div class="page" id="pg-goals">
+    <div class="ph"><h2 class="ptitle"><span class="ic ic-goals"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="8" cy="8" r="6.5" stroke="white" stroke-width="1.2" stroke-dasharray="3 1.5" opacity=".5"/>
+    <circle cx="8" cy="8" r="4" stroke="white" stroke-width="1.2"/>
+    <circle cx="8" cy="8" r="1.8" fill="white"/>
+    <line x1="13" y1="3" x2="9.2" y2="6.8" stroke="white" stroke-width="1.2" stroke-linecap="round"/>
+    <polyline points="11,3 13,3 13,5" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg></span> Hedeflerim</h2><button class="btnp" style="padding:10px 18px" onclick="openGoalModal()">+ Yeni Hedef</button></div>
+    <div class="sf">
+      <div class="sw"><span class="sico">🔍</span><input class="si" id="g-search" placeholder="Hedef ara..." oninput="renderGoals()"></div>
+      <select class="fsel" id="g-filter" onchange="renderGoals()">
+        <option value="all">Tümü</option>
+        <option value="active">Aktif</option>
+        <option value="yarim">⏳ Yarım Kalanlar</option>
+        <option value="completed">✅ Tamamlanan</option>
+        <option value="future">🔒 Planlanmış</option>
+        <option value="pending">Bekleyen</option>
+      </select>
+    </div>
+    <div class="glist" id="goals-list"></div>
+  </div>
+
+  <!-- KATEGORİLER -->
+  <div class="page" id="pg-categories">
+    <div class="ph"><h2 class="ptitle"><span class="ic ic-nav ic-cats"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="1" y="5" width="14" height="9" rx="1.5" fill="white" opacity=".25"/>
+    <path d="M1 7h14" stroke="white" stroke-width="1.1" opacity=".6"/>
+    <path d="M1 6.5V5.5C1 4.7 1.7 4 2.5 4h3.2l1.3 1.5" stroke="white" stroke-width="1.1" stroke-linecap="round"/>
+    <rect x="3.5" y="8.5" width="3.5" height="2.5" rx=".8" fill="white" opacity=".7"/>
+    <rect x="9" y="8.5" width="3.5" height="2.5" rx=".8" fill="white" opacity=".7"/>
+  </svg></span> Kategoriler</h2><button class="btnp" style="padding:10px 18px" onclick="openCatModal()">+ Yeni Kategori</button></div>
+    <div class="cgrid" id="cats-grid"></div>
+    <div id="cats-empty" class="empty" style="display:none">
+      <div class="ei">📁</div><p>Henüz kategori oluşturulmamış</p>
+      <p style="font-size:12px">Hedeflerinizi organize etmek için kategori ekleyin!</p>
+    </div>
+  </div>
+
+  <!-- İLERLEME -->
+  <div class="page" id="pg-progress">
+    <h2 class="ptitle" style="margin-bottom:18px"><span class="ic ic-progress" style="width:32px;height:32px;border-radius:10px;margin-right:8px"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <polyline points="1.5,12 4.5,8 7.5,10 11,5 14.5,3" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="14.5" cy="3" r="1.5" fill="white"/>
+    <circle cx="7.5" cy="10" r="1" fill="white" opacity=".7"/>
+    <circle cx="4.5" cy="8" r="1" fill="white" opacity=".7"/>
+    <line x1="1.5" y1="14" x2="14.5" y2="14" stroke="white" stroke-width="1" opacity=".4"/>
+  </svg></span> İlerleme Raporu</h2>
+    <div class="srow">
+      <div class="scard"><div class="sval" id="p-tot">0</div><div class="slbl">Toplam Hedef</div></div>
+      <div class="scard"><div class="sval" id="p-done">0</div><div class="slbl">Tamamlanan</div></div>
+      <div class="scard"><div class="sval" id="p-act">0</div><div class="slbl">Devam Eden</div></div>
+      <div class="scard"><div class="sval" id="p-rate">%0</div><div class="slbl">Başarı Oranı</div></div>
+    </div>
+    <div class="card">
+      <div class="ch"><span class="ct"><span class="ic ic-goals"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="8" cy="8" r="6.5" stroke="white" stroke-width="1.2" stroke-dasharray="3 1.5" opacity=".5"/>
+    <circle cx="8" cy="8" r="4" stroke="white" stroke-width="1.2"/>
+    <circle cx="8" cy="8" r="1.8" fill="white"/>
+    <line x1="13" y1="3" x2="9.2" y2="6.8" stroke="white" stroke-width="1.2" stroke-linecap="round"/>
+    <polyline points="11,3 13,3 13,5" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg></span> Genel Tamamlanma</span></div>
+      <div class="ring-wrap">
+        <svg width="136" height="136" viewBox="0 0 136 136">
+          <defs><linearGradient id="rg2"><stop offset="0%" stop-color="#6C63FF"/><stop offset="100%" stop-color="#00C9A7"/></linearGradient></defs>
+          <circle cx="68" cy="68" r="56" fill="none" stroke="var(--border)" stroke-width="11"/>
+          <circle id="rc2" cx="68" cy="68" r="56" fill="none" stroke="url(#rg2)" stroke-width="11" stroke-linecap="round" stroke-dasharray="351.9" stroke-dashoffset="351.9" style="transition:stroke-dashoffset .8s ease"/>
+        </svg>
+        <div class="rpct" id="rp2">0%</div><div class="rlbl">Tamamlandı</div>
+      </div>
+    </div>
+    <div class="wgrid">
+      <div class="card">
+        <div class="ct" style="margin-bottom:13px">📅 Bu Hafta</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px">
+          <div style="background:var(--bg);border-radius:11px;padding:13px;text-align:center"><div style="font-size:21px;font-weight:800;color:var(--p)" id="w-new">0</div><div style="font-size:11.5px;color:var(--muted)">Yeni Hedef</div></div>
+          <div style="background:var(--bg);border-radius:11px;padding:13px;text-align:center"><div style="font-size:21px;font-weight:800;color:var(--s)" id="w-done">0</div><div style="font-size:11.5px;color:var(--muted)">Tamamlanan</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ch">
+          <span class="ct"><span class="ic ic-chart"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="1.5" y="9" width="2.5" height="5" rx=".7" fill="white" opacity=".5"/>
+    <rect x="5.5" y="6" width="2.5" height="8" rx=".7" fill="white" opacity=".7"/>
+    <rect x="9.5" y="3.5" width="2.5" height="10.5" rx=".7" fill="white"/>
+    <polyline points="1.5,8.5 5.5,5.5 9.5,3" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>
+    <circle cx="9.5" cy="3" r="1.2" fill="white"/>
+  </svg></span> Aktivite Grafiği</span>
+          <div style="display:flex;gap:6px">
+            <button class="chart-mode-btn on" id="btn-bar" onclick="setChartMode('bar')">Sütun</button>
+            <button class="chart-mode-btn" id="btn-line" onclick="setChartMode('line')">Çizgi</button>
+          </div>
+        </div>
+        <div id="chart-wrap">
+          <div class="cbw" id="chart-b"></div>
+          <svg id="chart-line-svg" style="display:none;width:100%;height:90px;overflow:visible"></svg>
+        </div>
+        <div class="clabels" id="chart-l"></div>
+        <p style="font-size:11px;color:var(--muted);margin-top:6px;text-align:center">Bir güne tıklayarak o günkü hedefleri görün</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ct" style="margin-bottom:13px">📂 Kategori Bazlı İlerleme</div>
+      <div id="cat-prog"><p style="color:var(--muted);font-size:13.5px">Henüz kategorili hedef bulunmuyor</p></div>
+    </div>
+  </div>
+
+  <!-- ROZETLER -->
+  <div class="page" id="pg-badges">
+    <div class="bh"><h2><span class="ic ic-nav ic-badges"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="8" cy="6.5" r="4.5" fill="white" opacity=".25"/>
+    <circle cx="8" cy="6.5" r="4.5" stroke="white" stroke-width="1.2"/>
+    <polygon points="8,3.5 8.9,5.7 11.3,5.9 9.6,7.5 10.1,9.8 8,8.6 5.9,9.8 6.4,7.5 4.7,5.9 7.1,5.7" fill="white"/>
+    <path d="M5.5 11L4.5 15L8 13.5L11.5 15L10.5 11" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg></span> Rozetler</h2><p>Başarılarınız</p><div class="bcnt" id="bcnt">0 / 30 rozet kazanıldı</div></div>
+    <div class="bgrid" id="bgrid"></div>
+  </div>
+
+  <!-- PROFİL -->
+  <div class="page" id="pg-profile">
+    <div class="pbanner">
+      <div class="av-disp" id="av-disp"></div>
+      <div class="pname" id="pname">Kullanıcı</div>
+      <div class="pemail" id="pemail">-</div>
+    </div>
+    <div class="pstats">
+      <div class="pst"><div class="psv" id="ps-g">0</div><div class="psl">Hedef</div></div>
+      <div class="pst"><div class="psv" id="ps-b">0</div><div class="psl">Rozet</div></div>
+      <div class="pst"><div class="psv" id="ps-r">%0</div><div class="psl">Başarı</div></div>
+    </div>
+    <div class="card">
+      <div class="ct" style="margin-bottom:17px">✏️ Profili Düzenle</div>
+      <div class="fg" style="margin-bottom:13px"><label>Avatar Seç</label><div class="av-grid" id="av-grid"></div></div>
+      <div class="fg" style="margin-bottom:13px"><label>Ad Soyad</label><input class="si" style="padding-left:16px" id="pn-inp" type="text"></div>
+      <div class="fg" style="margin-bottom:13px"><label>E-posta</label><input class="si" style="padding-left:16px" id="pe-inp" type="email" placeholder="yeni[at]mail.com"></div>
+      <div class="fg" style="margin-bottom:17px"><label>Biyografi</label><textarea id="pb-inp" class="mtarea" placeholder="Kendiniz hakkında birkaç kelime..."></textarea></div>
+      <button class="btnp" style="width:100%" onclick="saveProfile()">👤 Değişiklikleri Kaydet</button>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <div class="ct" style="margin-bottom:17px">🔑 Şifre Değiştir</div>
+      <div class="fg" style="margin-bottom:12px"><label>Mevcut Şifre</label><input class="si" style="padding-left:16px" id="cp-inp" type="password" placeholder="••••••"></div>
+      <div class="fg" style="margin-bottom:16px"><label>Yeni Şifre</label><input class="si" style="padding-left:16px" id="np-inp" type="password" placeholder="••••••"></div>
+      <button class="btno" style="width:100%" onclick="changePass()">🔑 Şifreyi Değiştir</button>
+    </div>
+    <div class="dzone">
+      <h3>⚠️ Tehlikeli Bölge</h3>
+      <p>Bu işlem geri alınamaz. Tüm verileriniz silinecektir.</p>
+      <button class="btnd" onclick="delAccount()">🗑️ Hesabı Sil</button>
+    </div>
+  </div>
+</div>
+
+<!-- HEDEF MODAL -->
+<div class="overlay" id="gm-overlay">
+  <div class="modal">
+    <div class="mh"><span class="mt" id="gm-title">Yeni Hedef</span><button class="mcl" onclick="closeOv('gm-overlay')">✕</button></div>
+    <div class="fg" style="margin-bottom:13px">
+      <label>Emoji Seç</label>
+      <div class="emoji-pick-bar" id="gi-emoji-bar"></div>
+      <div class="emoji-pick-grid" id="gi-emoji-grid" style="display:none"></div>
+    </div>
+    <div class="fg" style="margin-bottom:13px"><label>Hedef Başlığı *</label><input class="si" style="padding-left:16px;width:100%" id="gi-title" placeholder="Hedefin ne?"></div>
+    <div class="fg" style="margin-bottom:13px"><label>Açıklama</label><textarea id="gi-desc" class="mtarea" placeholder="Detayları ekleyin..."></textarea></div>
+    <div class="fg" style="margin-bottom:13px"><label>Kategori</label><select id="gi-cat" class="msel"><option value="">Kategori Seçin</option></select></div>
+    <div class="fg" style="margin-bottom:13px">
+      <label>Bitiş Tarihi</label>
+      <input type="date" id="gi-date" class="msel">
+    </div>
+    <div class="fg" style="margin-bottom:13px">
+      <label>🔒 Başlangıç Tarihi <span style="font-size:11px;color:var(--muted);font-weight:600">(gelecek hedef – o gün aktif olur)</span></label>
+      <input type="date" id="gi-startdate" class="msel">
+    </div>
+    <div class="fg" style="margin-bottom:18px">
+      <label>İlerleme: <span id="gi-pv">0</span>%</label>
+      <input type="range" id="gi-prog" min="0" max="100" value="0" class="mrange" oninput="document.getElementById('gi-pv').textContent=this.value">
+    </div>
+    <button class="btnp" style="width:100%" id="gm-btn" onclick="saveGoal()">Hedef Oluştur</button>
+  </div>
+</div>
+
+<!-- KATEGORİ MODAL -->
+<div class="overlay" id="cm-overlay">
+  <div class="modal">
+    <div class="mh"><span class="mt" id="cm-title">Yeni Kategori</span><button class="mcl" onclick="closeOv('cm-overlay')">✕</button></div>
+    <div class="fg" style="margin-bottom:13px"><label>Kategori Adı *</label><input class="si" style="padding-left:16px;width:100%" id="ci-name" placeholder="Örn: Eğitim, Spor, İş..."></div>
+    <div class="fg" style="margin-bottom:13px"><label>İkon Seçin</label><div class="igridm" id="ci-icons"></div></div>
+    <div class="fg" style="margin-bottom:18px"><label>Renk Seçin</label><div class="cgridm" id="ci-colors"></div></div>
+    <button class="btnp" style="width:100%" id="cm-btn" onclick="saveCat()">Kategori Oluştur</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- GÜN DETAY MODAL -->
+<div class="overlay" id="day-overlay">
+  <div class="modal" style="width:520px">
+    <div class="mh">
+      <span class="mt" id="day-modal-title">📅 Gün Detayı</span>
+      <button class="mcl" onclick="closeOv('day-overlay')">✕</button>
+    </div>
+    <div id="day-modal-body"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
